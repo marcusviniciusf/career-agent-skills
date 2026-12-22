@@ -2,6 +2,6 @@
 
 Updated 2026-12-21 22:03 America/Sao_Paulo
 
-[CAS-001](../tasks/career/tasks.json) prepares the initial public beta on main. Both skill packages and offline checks are staged for publication. No hosted service is required.
+[CAS-001](../tasks/career/tasks.json) completed on main. [Public beta](https://github.com/marcusviniciusf/career-agent-skills/commit/8cdeb8f) verified from an anonymous clone. Only this validation record and task evidence changed after the initial push. No hosted service or outstanding blocker.
 
-Local checks passed with Python 3.15.2. See [commands](../AGENTS.md) and [evidence](../tasks/career/tasks.json). Next step is to verify the public checkout and CI. No local blocker.
+[CI passed](https://github.com/marcusviniciusf/career-agent-skills/actions/runs/50940973026). The [offline checks](../AGENTS.md) passed locally and from the public clone. Next manual check is the [synthetic CV scenario](../examples/resume.md) in a client of your choice.
