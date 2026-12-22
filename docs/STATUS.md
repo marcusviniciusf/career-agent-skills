@@ -1,7 +1,7 @@
 # Project status
 
-Updated 2026-12-22 09:59 America/Sao_Paulo
+Updated 2026-12-22 10:04 America/Sao_Paulo
 
-[CAS-005](../tasks/career/tasks.json) on main generalizes job-hunt across professions and markets. Existing users should update the skill folder and prompt name as described in [README](../README.md). No service or blocker.
+[CAS-006](../tasks/career/tasks.json) updates both READMEs and docs/header.svg on main. Documentation only. No new services or blockers.
 
-Both skill manifests, package checks and relative links passed locally. [CI](https://github.com/marcusviniciusf/career-agent-skills/actions) checks package structure. Next optional evaluation is a real search with the user's chosen occupation and geography.
+GitHub Markdown rendering and navigation checks passed in both languages. Portable skill checks passed. Both skills remain Markdown-only. Next optional check is the synthetic CV prompt in a file-aware agent. See [CI](https://github.com/marcusviniciusf/career-agent-skills/actions) for public checks.

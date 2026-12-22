@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 226" width="1080" height="226" role="img">
+  <title>Career Agent Skills</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35">
+      <stop stop-color="#091d2c"/><stop offset="1" stop-color="#11394a"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.1" fill="white" opacity=".21"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="226" rx="21" fill="url(#bg)"/>
+  <rect x="675" y="10" width="390" height="206" fill="url(#dots)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 62h26m-13-13v26" stroke="#65efd2" stroke-width="6" transform="rotate(45 66 62)"/>
+    <path d="M90 62h104" stroke="#6bbaff" stroke-width="3"/>
+    <path d="M205 62h7m10 0h7" stroke="#65efd2" stroke-width="3"/>
+  </g>
+  <text x="49" y="154" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#f6faff">Career Agent Skills</text>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="804" y="39" width="127" height="153" rx="15" transform="rotate(-11 867 115)" stroke="#6bbaff" fill="#091d2c"/>
+    <rect x="834" y="34" width="127" height="153" rx="15" stroke="#65efd2" fill="#091d2c"/>
+    <path d="M857 64h54m-54 25h79m-79 21h44m-44 21h31" stroke="#6bbaff" stroke-width="6"/>
+    <circle cx="944" cy="143" r="37" stroke="#65efd2" fill="#091d2c" stroke-width="6"/>
+    <path d="m971 170 26 26" stroke="#65efd2" stroke-width="11"/>
+    <path d="m929 144 10 10 20-23" stroke="#65efd2" stroke-width="6"/>
+  </g>
+</svg>

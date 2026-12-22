@@ -1,101 +1,149 @@
-# Career Agent Skills
+# ![Career Agent Skills](docs/header.svg)
 
-[Português](README.pt-BR.md) · **English** · [Package checks](https://github.com/marcusviniciusf/career-agent-skills/actions) · [Apache-2.0](LICENSE)
+<p align="center">
+  <strong>English</strong> · <a href="README.pt-BR.md">Português</a> &nbsp; · &nbsp; Markdown &nbsp; · &nbsp; <a href="LICENSE">Apache 2.0</a>
+</p>
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#search">Search</a> &nbsp; · &nbsp; <a href="#resume">Resume</a> &nbsp; · &nbsp; <a href="#more-examples">More examples</a>
+</p>
 
-**Find jobs by role, location and work arrangement. Tailor your CV to a verified opening.**
+**Find jobs that meet your constraints. Show exactly how your experience fits.**
 
-Two independent Markdown skills. Use either one in a compatible agent without Python, a terminal or a separate service. Instructions are in Brazilian Portuguese. You can request answers in English.
+A skill is a set of instructions your AI agent can follow. Choose either folder below or use both in the same conversation. No terminal, Python or API key is required by the skills.
 
-| I want to… | Skill | What I get |
+| Skill | Give the agent | Ask for |
 |---|---|---|
-| Find and verify jobs | [job-hunt](skills/job-hunt/SKILL.md) | Official links, hiring regions, salary evidence and coverage gaps |
-| Tailor my CV or LinkedIn | [resume-ats-beater](skills/resume-ats-beater/SKILL.md) | Requirements mapped to experience, open questions and suggested wording |
+| [`job-hunt`](skills/job-hunt/SKILL.md) | Role, location and deal-breakers | Verified links, open questions and reasons to skip a role |
+| [`resume-ats-beater`](skills/resume-ats-beater/SKILL.md) | A job description and a CV or LinkedIn excerpt | Evidence for each requirement and a targeted rewrite |
 
-## Start without a terminal
+## Quick start
 
-1. On GitHub, select **Code → Download ZIP** and unzip it.
-2. Open the extracted folder in an agent with file access. For a permanent install, copy the desired folder under `skills/` into your agent’s skills directory, e.g. `~/.agents/skills/` for compatible clients. Keep the references together. Compare existing versions before replacing files.
-3. Paste a prompt below. If the agent cannot find the skill, point it to the corresponding `SKILL.md`. Live searches need web access. You can try the CV example with just the text below.
+1. **Download** the [ZIP archive](https://github.com/marcusviniciusf/career-agent-skills/archive/refs/heads/main.zip) and unzip it.
+2. **Open** the folder in an agent that can read local files. Point it to `skills/job-hunt/SKILL.md` or `skills/resume-ats-beater/SKILL.md`.
+3. **Copy** a prompt below. Live searches require web access. The résumé example works with the supplied text alone. The instructions are in Brazilian Portuguese, and you can request output in another language.
 
-> `br-rn-job-hunt` is now `job-hunt`. Install the new folder and update your prompts. To reproduce the previous search, specify Senior React Native, remote, Brazil.
+<details>
+<summary><strong>Install once or migrate from br-rn-job-hunt</strong></summary>
 
-## 1. Find openings in your field
+If your agent reads `~/.agents/skills/`, copy the entire folder for each skill you want into that directory. Other clients may use a different location. Preserve `references/` and compare existing files before replacing them.
 
 ```text
-Use job-hunt. Find hybrid financial analyst roles in Lisbon with at most
-two office days per week. Include existing openings.
-Check employer pages and show the official link, office requirements,
-qualifications and published salary. Separate unknowns and blocked sources.
+~/.agents/skills/
+├── job-hunt/
+│   ├── SKILL.md
+│   └── references/
+└── resume-ats-beater/
+    ├── SKILL.md
+    └── references/
 ```
 
-**How decisions work · fictional examples**
+The former `br-rn-job-hunt` is now `job-hunt`. Update the name in your prompts and specify the role and country. If you run the old Python scripts, see [Job Hunt Engine](https://github.com/marcusviniciusf/job-hunt-engine) before removing your old folder.
 
-| Posting | Decision | Why |
+</details>
+
+## Search
+
+Start with one constraint that changes your decision. In this example, “hybrid” leaves a key question unanswered.
+
+```text
+Use job-hunt. Find financial analyst jobs in Lisbon.
+I can go to the office up to two days a week. Include older openings
+that still accept applications. Check each employer’s careers page.
+Show the official link, office days, salary if published and any doubts.
+List the sources you could not check.
+```
+
+**Example decisions using fictional postings**
+
+| Employer wording | Decision | Reason |
 |---|---|---|
-| Financial Analyst · Lisbon · 2 office days | Shortlist | Matches the requested arrangement and is open. |
-| Financial Analyst · Lisbon · Hybrid | Check | Office frequency is missing. |
-| Accountant · Lisbon · Hybrid | Adjacent | Different responsibilities. |
-| Financial Analyst · Lisbon · 4 office days | Exclude | Exceeds the stated limit. |
+| “Lisbon, Tuesdays and Thursdays on site” | **Shortlist** | Two days, applications open. |
+| “Hybrid, Lisbon” | **Confirm** | Ask how often the team meets. |
+| “Four days at our Lisbon office” | **Exclude** | Exceeds your limit. |
 
-**Change the search in one sentence**
+> [!TIP]
+> For a repeat search, paste your last table and ask for new, changed, still open, closed and unverified roles. A blocked page leaves the status unverified.
 
-- Healthcare — “Find on-site nursing jobs in Recife. Highlight shifts and registration requirements.”
-- Design — “Find remote product designer jobs open to residents of Canada. Separate temporary contracts.”
-- Engineering — “I live in Brazil. Find remote Senior React Native roles paying in USD. Verify eligible countries.”
+## Resume
 
-## 2. Tailor a CV with evidence
-
-Try this self-contained example, then substitute a verified posting and a redacted CV excerpt.
+Continue with a shortlisted role or try this fictional case. A hiring system may look for specific terms, but a missing keyword alone cannot establish a skill gap.
 
 ```text
-Use resume-ats-beater. Compare the job, CV and LinkedIn excerpt.
-Rewrite only the CV bullet in English. List questions outside the draft.
+Use resume-ats-beater. Compare these three excerpts.
+Rewrite only the CV bullet in English. Keep questions outside the draft.
 
-Job — Remote in Brazil. Requires React Native, Swift and four years in mobile.
-CV — Example Labs, Mobile Engineer, 2022–2024. Worked on offline sync
-for a React Native delivery app.
-LinkedIn — Example Labs, Mobile Developer, 2023–2024.
+Job — Financial Analyst. Monthly reporting, Excel and Power BI.
+CV — Example Labs, 2022–2024. Helped prepare monthly sales reports
+in Excel for regional managers.
+LinkedIn — Example Labs, 2023–2024.
 ```
 
-**Suggested bullet**
+**Suggested CV bullet**
 
-> Contributed to offline synchronization for a React Native delivery app.
+> Helped prepare monthly sales reports in Excel for regional managers.
 
-React Native is supported. Swift and four years of mobile experience still need evidence. Confirm the start year before aligning the two profiles. See the [review checklist](examples/resume.md).
+**Supported** — Excel and monthly reporting. **Confirm** — Power BI experience and whether the role started in 2022 or 2023. The draft preserves the contributor role. [Try a mobile engineering example](examples/resume.md).
 
-## 3. Continue the conversation
+## More examples
 
-**From a shortlist to an application**
+<details>
+<summary><strong>Find nursing shifts in Recife</strong></summary>
 
 ```text
-Take the first verified role from the last search and use resume-ats-beater
-with my attached CV. Map mandatory requirements to actual projects.
-Give me the three highest-impact edits and rewrite my summary in English.
-Keep any unsupported claims out of the draft. Do not submit anything.
+Use job-hunt. Find on-site nursing jobs in Recife.
+Highlight shifts and required professional registrations.
 ```
 
-**Recheck yesterday’s results**
+</details>
+
+<details>
+<summary><strong>Check whether a remote job accepts your location</strong></summary>
 
 ```text
-Use job-hunt with yesterday’s list below. Recheck the official links.
-Separate newly found, still open, changed, closed and unverified roles.
-Do not classify a blocked page as closed. Return a table I can reuse tomorrow.
+Use job-hunt. Find remote product designer roles open to residents
+of Canada. Quote the location requirement. Separate contract work.
 ```
 
-**Improve a LinkedIn headline**
+</details>
+
+<details>
+<summary><strong>Find React Native roles paid in USD</strong></summary>
 
 ```text
-Use resume-ats-beater. Based on my experience below, draft two English
-headlines for a marketing role. Focus one on acquisition and one on retention.
-Explain what supports each phrase. Leave my historical job titles unchanged.
+Use job-hunt. I live in Brazil and want remote Senior React Native roles.
+Verify eligibility and separate confirmed USD pay from undisclosed pay.
 ```
 
-## What stays under your control
+</details>
 
-- A search covers accessible sources. A blocked page or a partial search leaves uncertainty. Keep a previous list for comparisons if your agent has no memory.
-- Remove personal data before sharing examples. The skills do not publish profiles, send applications or create schedules. No screening score or interview is guaranteed.
-- For batch collection from Ashby, Greenhouse and Lever, or a private history on disk, see [Job Hunt Engine](https://github.com/marcusviniciusf/job-hunt-engine). It is a separate, optional Python project.
+<details>
+<summary><strong>Use both skills for one application</strong></summary>
+
+```text
+Use job-hunt to recheck the first opening on my list.
+If it is open, use resume-ats-beater with the attached CV.
+Map requirements to projects and draft my summary in English.
+```
+
+</details>
+
+<details>
+<summary><strong>Rewrite a LinkedIn headline</strong></summary>
+
+```text
+Use resume-ats-beater. Based on my experience below, propose two
+marketing headlines, one for acquisition and one for retention.
+Explain the evidence for each. Preserve my historical titles.
+```
+
+</details>
+
+## Privacy and limits
+
+Remove contact details and confidential information before sharing. Check which files your agent can access. You control applications, profile edits and scheduling. The skills cannot guarantee a screening score or interview.
+
+**Need batch collection or history on disk?** See the optional [Job Hunt Engine](https://github.com/marcusviniciusf/job-hunt-engine).
 
 ---
 
-The CV skill adapts [ft.ia.br](https://github.com/fabricioctelles/skills/tree/77a2bb55dcf9e3f7ddc2a2388f27cfd963107da3/skills/resume-ats-beater) · [Credits](NOTICE) · [Contributor guide](AGENTS.md)
+CV skill adapted from [ft.ia.br](https://github.com/fabricioctelles/skills/tree/77a2bb55dcf9e3f7ddc2a2388f27cfd963107da3/skills/resume-ats-beater) · [Credits](NOTICE) · [Contributing](AGENTS.md) · [CI](https://github.com/marcusviniciusf/career-agent-skills/actions)
