@@ -18,6 +18,20 @@ A skill is a set of instructions your AI agent can follow. Choose either folder 
 
 ## Quick start
 
+Install both skills globally with the [Skills CLI](https://skills.sh/docs/cli). Requires Node.js and npm.
+
+```sh
+npx skills add marcusviniciusf/career-agent-skills -g
+```
+
+To install just one skill, select it by name. Replace `job-hunt` with `resume-ats-beater` for the CV skill.
+
+```sh
+npx skills add marcusviniciusf/career-agent-skills --skill job-hunt -g
+```
+
+### Manual installation
+
 1. **Download** the [ZIP archive](https://github.com/marcusviniciusf/career-agent-skills/archive/refs/heads/main.zip) and unzip it.
 2. **Open** the folder in an agent that can read local files. Point it to `skills/job-hunt/SKILL.md` or `skills/resume-ats-beater/SKILL.md`.
 3. **Copy** a prompt below. Live searches require web access. The résumé example works with the supplied text alone. The instructions are in Brazilian Portuguese, and you can request output in another language.

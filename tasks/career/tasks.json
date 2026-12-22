@@ -151,6 +151,26 @@
       ],
       "completed_at": "2026-12-22",
       "evidence": "Both READMEs omit migration references. Installation folders retained. Package link checks and git diff --check passed."
+    },
+    {
+      "id": "CAS-008",
+      "title": "Document CLI skill installation",
+      "description": "Verify published skill discovery and document npx installation in both README languages.",
+      "status": "completed",
+      "priority": "medium",
+      "phase": "A",
+      "created_at": "2026-12-22",
+      "updated_at": "2026-12-22",
+      "history": [
+        {
+          "at": "2026-12-22",
+          "from_status": "pending",
+          "to_status": "completed",
+          "evidence": "Skills CLI cloned public repo and discovered job-hunt and resume-ats-beater with --list. Both bilingual READMEs include global and individual installation commands; git diff --check passed."
+        }
+      ],
+      "completed_at": "2026-12-22",
+      "evidence": "Skills CLI cloned public repo and discovered job-hunt and resume-ats-beater with --list. Both bilingual READMEs include global and individual installation commands; git diff --check passed."
     }
   ]
 }

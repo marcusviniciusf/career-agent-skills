@@ -18,6 +18,20 @@ Uma skill reúne instruções que seu agente de IA pode seguir. Escolha uma das 
 
 ## Início rápido
 
+Instale as duas skills globalmente com o [Skills CLI](https://skills.sh/docs/cli). Requer Node.js e npm.
+
+```sh
+npx skills add marcusviniciusf/career-agent-skills -g
+```
+
+Para instalar apenas uma skill, indique o nome. Troque `job-hunt` por `resume-ats-beater` para instalar a skill de currículo.
+
+```sh
+npx skills add marcusviniciusf/career-agent-skills --skill job-hunt -g
+```
+
+### Instalação manual
+
 1. **Baixe** o [arquivo ZIP](https://github.com/marcusviniciusf/career-agent-skills/archive/refs/heads/main.zip) e descompacte-o.
 2. **Abra** a pasta em um agente que lê arquivos locais. Indique `skills/job-hunt/SKILL.md` ou `skills/resume-ats-beater/SKILL.md`.
 3. **Copie** um pedido abaixo. A busca atual requer acesso à internet. O exemplo de currículo usa apenas o texto fornecido. Você pode pedir a análise em português e o currículo em inglês.
