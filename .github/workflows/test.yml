@@ -14,7 +14,7 @@ jobs:
         run: |
           set -eu
           test -z "$(find skills -type f ! -name '*.md' -print)"
-          for name in br-rn-job-hunt resume-ats-beater; do
+          for name in job-hunt resume-ats-beater; do
             grep -Fx "name: $name" "skills/$name/SKILL.md"
             grep -q '^description: .' "skills/$name/SKILL.md"
           done

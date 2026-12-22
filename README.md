@@ -2,13 +2,13 @@
 
 [Português](README.pt-BR.md) · **English** · [Package checks](https://github.com/marcusviniciusf/career-agent-skills/actions) · [Apache-2.0](LICENSE)
 
-**Find remote React Native jobs open to people in Brazil. Turn a verified posting into a CV tailored to the role.**
+**Find jobs by role, location and work arrangement. Tailor your CV to a verified opening.**
 
 Two independent Markdown skills. Use either one in a compatible agent without Python, a terminal or a separate service. Instructions are in Brazilian Portuguese. You can request answers in English.
 
 | I want to… | Skill | What I get |
 |---|---|---|
-| Find and verify jobs | [br-rn-job-hunt](skills/br-rn-job-hunt/SKILL.md) | Official links, hiring regions, salary evidence and coverage gaps |
+| Find and verify jobs | [job-hunt](skills/job-hunt/SKILL.md) | Official links, hiring regions, salary evidence and coverage gaps |
 | Tailor my CV or LinkedIn | [resume-ats-beater](skills/resume-ats-beater/SKILL.md) | Requirements mapped to experience, open questions and suggested wording |
 
 ## Start without a terminal
@@ -17,24 +17,31 @@ Two independent Markdown skills. Use either one in a compatible agent without Py
 2. Open the extracted folder in an agent with file access. For a permanent install, copy the desired folder under `skills/` into your agent’s skills directory, e.g. `~/.agents/skills/` for compatible clients. Keep the references together. Compare existing versions before replacing files.
 3. Paste a prompt below. If the agent cannot find the skill, point it to the corresponding `SKILL.md`. Live searches need web access. You can try the CV example with just the text below.
 
-## 1. Find all matching openings, including older ones
+> `br-rn-job-hunt` is now `job-hunt`. Install the new folder and update your prompts. To reproduce the previous search, specify Senior React Native, remote, Brazil.
+
+## 1. Find openings in your field
 
 ```text
-Use br-rn-job-hunt. I live in Brazil and want a remote Senior React Native role.
-Include all verified openings you find, even ones from earlier searches.
-Check employer sites, LinkedIn Jobs, public posts on LinkedIn and X, and remote job boards.
-For each role, show the official link, the wording that covers Brazil and any applicable pay range.
-Separate unclear locations and adjacent roles. Tell me which channels were blocked.
+Use job-hunt. Find hybrid financial analyst roles in Lisbon with at most
+two office days per week. Include existing openings.
+Check employer pages and show the official link, office requirements,
+qualifications and published salary. Separate unknowns and blocked sources.
 ```
 
-**How the decision works · fictional examples**
+**How decisions work · fictional examples**
 
 | Posting | Decision | Why |
 |---|---|---|
-| Senior React Native · Remote in Brazil | Shortlist | Brazil is named and applications are open. |
-| Senior React Native · Remote | Check location | The hiring region is missing. |
-| Senior Mobile · LATAM · Swift only | Adjacent role | The role requires native iOS development. |
-| Senior React Native · Worldwide · US residents only | Exclude | US residency is mandatory. |
+| Financial Analyst · Lisbon · 2 office days | Shortlist | Matches the requested arrangement and is open. |
+| Financial Analyst · Lisbon · Hybrid | Check | Office frequency is missing. |
+| Accountant · Lisbon · Hybrid | Adjacent | Different responsibilities. |
+| Financial Analyst · Lisbon · 4 office days | Exclude | Exceeds the stated limit. |
+
+**Change the search in one sentence**
+
+- Healthcare — “Find on-site nursing jobs in Recife. Highlight shifts and registration requirements.”
+- Design — “Find remote product designer jobs open to residents of Canada. Separate temporary contracts.”
+- Engineering — “I live in Brazil. Find remote Senior React Native roles paying in USD. Verify eligible countries.”
 
 ## 2. Tailor a CV with evidence
 
@@ -70,7 +77,7 @@ Keep any unsupported claims out of the draft. Do not submit anything.
 **Recheck yesterday’s results**
 
 ```text
-Use br-rn-job-hunt with yesterday’s list below. Recheck the official links.
+Use job-hunt with yesterday’s list below. Recheck the official links.
 Separate newly found, still open, changed, closed and unverified roles.
 Do not classify a blocked page as closed. Return a table I can reuse tomorrow.
 ```
@@ -79,7 +86,7 @@ Do not classify a blocked page as closed. Return a table I can reuse tomorrow.
 
 ```text
 Use resume-ats-beater. Based on my experience below, draft two English
-headlines for a senior mobile role. Focus one on product and one on releases.
+headlines for a marketing role. Focus one on acquisition and one on retention.
 Explain what supports each phrase. Leave my historical job titles unchanged.
 ```
 

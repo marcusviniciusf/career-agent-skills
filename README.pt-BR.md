@@ -2,13 +2,13 @@
 
 **Português** · [English](README.md) · [Verificações](https://github.com/marcusviniciusf/career-agent-skills/actions) · [Apache-2.0](LICENSE)
 
-**Encontre vagas remotas de React Native abertas a quem mora no Brasil. Use o anúncio verificado para adaptar seu currículo.**
+**Encontre vagas por profissão, cidade e modalidade. Use o anúncio verificado para adaptar seu currículo.**
 
 Duas skills independentes em Markdown. Use qualquer uma em um agente compatível, sem Python, terminal ou serviço adicional. Você pode pedir a análise em português e o currículo em inglês.
 
 | Quero… | Skill | O que recebo |
 |---|---|---|
-| Encontrar e verificar vagas | [br-rn-job-hunt](skills/br-rn-job-hunt/SKILL.md) | Links oficiais, regiões aceitas, salário com fonte e limites da busca |
+| Encontrar e verificar vagas | [job-hunt](skills/job-hunt/SKILL.md) | Links oficiais, regiões aceitas, salário com fonte e limites da busca |
 | Adaptar meu currículo ou LinkedIn | [resume-ats-beater](skills/resume-ats-beater/SKILL.md) | Requisitos comparados com a experiência, pendências e sugestões de texto |
 
 ## Comece sem terminal
@@ -17,24 +17,31 @@ Duas skills independentes em Markdown. Use qualquer uma em um agente compatível
 2. Abra a pasta extraída em um agente com acesso a arquivos. Para instalar de forma permanente, copie a pasta desejada de `skills/` para o diretório de skills do seu agente, como `~/.agents/skills/` em clientes compatíveis. Mantenha as referências juntas e compare versões antes de substituir arquivos.
 3. Cole um dos pedidos abaixo. Se o agente não reconhecer a skill, indique o arquivo `SKILL.md` correspondente. A busca atual exige acesso à web. Para experimentar a revisão de currículo, basta o texto do segundo exemplo.
 
-## 1. Busque vagas abertas, inclusive as mais antigas
+> A antiga `br-rn-job-hunt` agora se chama `job-hunt`. Para migrar, instale a nova pasta e atualize o nome nas suas instruções. Para reproduzir a busca anterior, indique Senior React Native, remoto, Brasil.
+
+## 1. Busque vagas abertas na sua área
 
 ```text
-Use br-rn-job-hunt. Moro no Brasil e busco vagas remotas de Senior React Native.
-Inclua todas as vagas abertas que conseguir verificar, inclusive as já vistas.
-Pesquise em carreiras oficiais, LinkedIn Jobs, posts públicos do LinkedIn e X e portais remotos.
-Para cada vaga, mostre o link oficial, o trecho que inclui o Brasil e a faixa salarial aplicável.
-Separe localização incerta e vagas adjacentes. Informe quais canais ficaram bloqueados.
+Use job-hunt. Busco vagas de analista financeiro em Lisboa, híbridas,
+com até dois dias presenciais por semana. Inclua vagas já abertas.
+Verifique as páginas oficiais e liste o link, a frequência presencial,
+os requisitos e a remuneração divulgada. Separe dúvidas e fontes bloqueadas.
 ```
 
 **Como funciona a decisão · exemplos fictícios**
 
 | Anúncio | Decisão | Motivo |
 |---|---|---|
-| Senior React Native · Remote in Brazil | Priorizar | Brasil explícito e candidaturas abertas. |
-| Senior React Native · Remote | Confirmar localização | O anúncio não informa a região de contratação. |
-| Senior Mobile · LATAM · Swift only | Vaga adjacente | O trabalho exige desenvolvimento iOS nativo. |
-| Senior React Native · Worldwide · US residents only | Descartar | A exigência de residência nos EUA prevalece. |
+| Analista financeiro · Lisboa · 2 dias no escritório | Priorizar | Modelo e local compatíveis, candidatura aberta. |
+| Analista financeiro · Lisboa · híbrido | Confirmar | Frequência presencial ausente. |
+| Contabilista · Lisboa · híbrido | Avaliar separadamente | Função próxima com atribuições distintas. |
+| Analista financeiro · Lisboa · 4 dias no escritório | Descartar | Excede o limite informado. |
+
+**Mude a busca em uma frase**
+
+- Saúde — “Procure vagas presenciais para enfermeiros em Recife. Destaque turnos e registros obrigatórios.”
+- Design — “Busque Product Designer remoto para residentes no Canadá. Separe contratos temporários.”
+- Tecnologia — “Moro no Brasil. Busque Senior React Native remoto com pagamento em dólar. Confirme os países aceitos.”
 
 ## 2. Adapte o currículo com base em evidências
 
@@ -71,7 +78,7 @@ Não envie a candidatura.
 **Revise a busca de ontem**
 
 ```text
-Use br-rn-job-hunt com a lista de ontem abaixo. Confira os links oficiais.
+Use job-hunt com a lista de ontem abaixo. Confira os links oficiais.
 Separe vagas novas na busca, ainda abertas, alteradas, encerradas e não verificadas.
 Uma página bloqueada não comprova encerramento. Gere uma tabela para reutilizar amanhã.
 ```
@@ -80,7 +87,7 @@ Uma página bloqueada não comprova encerramento. Gere uma tabela para reutiliza
 
 ```text
 Use resume-ats-beater. A partir das experiências abaixo, proponha duas headlines
-em inglês para uma posição sênior mobile. Foque uma em produto e outra em releases.
+em inglês para uma posição em marketing. Foque uma em aquisição e outra em retenção.
 Mostre o que sustenta cada termo. Preserve os cargos históricos.
 ```
 

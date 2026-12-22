@@ -11,18 +11,18 @@ Use estas regras apenas quando o usuário pedir acompanhamento contínuo, alerta
 
 ## Estado mínimo
 
-Use a lista anterior da conversa ou um registro fornecido pelo usuário. Se não houver persistência, devolva uma tabela reutilizável para a próxima busca. Só grave arquivos em local privado quando solicitado. Não grave CV, credenciais ou dados pessoais. Cada registro precisa de:
+Compare apenas buscas com o mesmo objetivo e mercado. Separe históricos por perfil. Use a lista anterior da conversa ou um registro fornecido pelo usuário. Se não houver persistência, devolva uma tabela reutilizável para a próxima busca. Só grave arquivos em local privado quando solicitado. Não grave CV, credenciais ou dados pessoais. Cada registro precisa de:
 
 - chave estável: ATS + empresa/board + ID da requisição; na falta de ID, URL oficial canônica;
 - URL oficial, título, empresa e primeira/última verificação;
-- status do anúncio, elegibilidade Brasil, aderência técnica e links/trechos que sustentam cada decisão;
+- status do anúncio, compatibilidade geográfica, aderência à função e links/trechos que sustentam cada decisão;
 - data de publicação apenas se a fonte a informar, assinatura dos campos relevantes e momento do último alerta.
 
 Na primeira execução, salve uma base e apresente os resultados como “encontrados na primeira varredura”, sem alerta de novidade. Em execuções seguintes, compare pela chave estável: registre `nova na busca`, `alterada`, `ainda ativa`, `encerrada` ou `não verificável`. Uma candidata antes pendente que passou a cumprir os três critérios pode receber o primeiro alerta, mesmo que seu ID já estivesse no estado. Mudança de título ou espelho da mesma requisição não gera alerta duplicado. Se a vaga sumiu de uma fonte parcial, com erro ou ainda não consultada, preserve o estado anterior. Use os critérios de encerramento do `SKILL.md` para resolver a situação.
 
 ## Alertas
 
-Inclua apenas vagas que passaram pelos três critérios, que ainda não foram alertadas e cuja descoberta/qualificação ocorreu desde a última execução confiável. Cada alerta deve trazer empresa, cargo, evidência Brasil, por que se encaixa, remuneração aplicável ou “não divulgada”, link oficial e datas distintas de publicação/descoberta/verificação quando disponíveis. Use “nova para este monitor” ou “recém-qualificada”; só diga “publicada hoje” quando a fonte oficial sustentar a data.
+Inclua apenas vagas que passaram pelos três critérios, que ainda não foram alertadas e cuja descoberta/qualificação ocorreu desde a última execução confiável. Cada alerta deve trazer empresa, cargo, evidência de localização e modalidade, por que se encaixa, remuneração aplicável ou “não divulgada”, link oficial e datas distintas de publicação/descoberta/verificação quando disponíveis. Use “nova para este monitor” ou “recém-qualificada”; só diga “publicada hoje” quando a fonte oficial sustentar a data.
 
 Se não houver vaga nova qualificada, não envie aviso repetitivo, salvo se o usuário pedir relatório de status. Se houver falhas de cobertura, preserve o estado anterior e relate a lacuna no próximo relatório apropriado; não produza “zero vagas” como se a varredura tivesse sido completa. O canal, frequência e horário são escolhas da automação, não da skill. Candidaturas e mensagens externas exigem autorização própria.
 
