@@ -1,7 +1,6 @@
 work/
 history.json
 sources.json
-!skills/br-rn-job-hunt/examples/sources.json
 snapshot*.json
 review-*.json
 discovery*.json
@@ -10,6 +9,3 @@ discovery*.json
 *.docx
 *.log
 .DS_Store
-__pycache__/
-*.py[cod]
-.venv/

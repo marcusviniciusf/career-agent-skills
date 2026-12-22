@@ -51,6 +51,46 @@
       ],
       "completed_at": "2026-12-22",
       "evidence": "Upstream action.yml at d23441a48e516b6c34aea4fa41551a30e30af803 declares node24. Pinned that revision. All 26 tests and examples/check.py passed locally."
+    },
+    {
+      "id": "CAS-003",
+      "title": "Make both READMEs usable from the first prompt",
+      "description": "Verify bilingual prompts, illustrative outputs, CLI demo on a clean checkout, links and public rendering.",
+      "status": "completed",
+      "priority": "medium",
+      "phase": "A",
+      "created_at": "2026-12-22",
+      "updated_at": "2026-12-22",
+      "history": [
+        {
+          "at": "2026-12-22",
+          "from_status": "pending",
+          "to_status": "completed",
+          "evidence": "Both READMEs rendered with five copyable prompts and two tables each via GitHub Markdown. CLI examples moved to the engine and ran from an anonymous checkout. Local links passed."
+        }
+      ],
+      "completed_at": "2026-12-22",
+      "evidence": "Both READMEs rendered with five copyable prompts and two tables each via GitHub Markdown. CLI examples moved to the engine and ran from an anonymous checkout. Local links passed."
+    },
+    {
+      "id": "CAS-004",
+      "title": "Separate the Python engine from the Markdown skills",
+      "description": "Preserve both skill names, remove runtime dependencies and check the published packages.",
+      "status": "completed",
+      "priority": "medium",
+      "phase": "A",
+      "created_at": "2026-12-22",
+      "updated_at": "2026-12-22",
+      "history": [
+        {
+          "at": "2026-12-22",
+          "from_status": "pending",
+          "to_status": "completed",
+          "evidence": "Both manifests passed quick_validate. Package checks passed with Markdown files only. Standalone engine published with 26 passing tests and CI 51062453832."
+        }
+      ],
+      "completed_at": "2026-12-22",
+      "evidence": "Both manifests passed quick_validate. Package checks passed with Markdown files only. Standalone engine published with 26 passing tests and CI 51062453832."
     }
   ]
 }

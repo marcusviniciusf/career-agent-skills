@@ -1,34 +1,95 @@
 # Career Agent Skills
 
-[English](README.md) · Beta pública · Apache-2.0
+**Português** · [English](README.md) · [Verificações](https://github.com/marcusviniciusf/career-agent-skills/actions) · [Apache-2.0](LICENSE)
 
-Duas skills para encontrar vagas de React Native que aceitam profissionais no Brasil e preparar uma candidatura com experiência comprovada.
+**Encontre vagas remotas de React Native abertas a quem mora no Brasil. Use o anúncio verificado para adaptar seu currículo.**
 
-- [br-rn-job-hunt](skills/br-rn-job-hunt/SKILL.md) — “Busque vagas sênior de React Native remotas para o Brasil. Inclua as já abertas e separe as pendentes.”
-- [resume-ats-beater](skills/resume-ats-beater/SKILL.md) — “Compare meu CV com a vaga. Reescreva apenas o resumo em inglês e indique quais requisitos ainda preciso comprovar.”
+Duas skills independentes em Markdown. Use qualquer uma em um agente compatível, sem Python, terminal ou serviço adicional. Você pode pedir a análise em português e o currículo em inglês.
 
-## Teste local
+| Quero… | Skill | O que recebo |
+|---|---|---|
+| Encontrar e verificar vagas | [br-rn-job-hunt](skills/br-rn-job-hunt/SKILL.md) | Links oficiais, regiões aceitas, salário com fonte e limites da busca |
+| Adaptar meu currículo ou LinkedIn | [resume-ats-beater](skills/resume-ats-beater/SKILL.md) | Requisitos comparados com a experiência, pendências e sugestões de texto |
 
-Com Git e Python 3.11 ou superior, execute os testes sem chaves ou pacotes adicionais.
+## Comece sem terminal
 
-```sh
-git clone https://github.com/marcusviniciusf/career-agent-skills.git
-cd career-agent-skills
-python3 -B -m unittest discover -s skills/br-rn-job-hunt/tests
-python3 -B examples/check.py
-python3 -B skills/br-rn-job-hunt/scripts/review_jobs.py --input skills/br-rn-job-hunt/examples/review.json --history work/demo.json
+1. No GitHub, selecione **Code → Download ZIP** e descompacte o arquivo.
+2. Abra a pasta extraída em um agente com acesso a arquivos. Para instalar de forma permanente, copie a pasta desejada de `skills/` para o diretório de skills do seu agente, como `~/.agents/skills/` em clientes compatíveis. Mantenha as referências juntas e compare versões antes de substituir arquivos.
+3. Cole um dos pedidos abaixo. Se o agente não reconhecer a skill, indique o arquivo `SKILL.md` correspondente. A busca atual exige acesso à web. Para experimentar a revisão de currículo, basta o texto do segundo exemplo.
+
+## 1. Busque vagas abertas, inclusive as mais antigas
+
+```text
+Use br-rn-job-hunt. Moro no Brasil e busco vagas remotas de Senior React Native.
+Inclua todas as vagas abertas que conseguir verificar, inclusive as já vistas.
+Pesquise em carreiras oficiais, LinkedIn Jobs, posts públicos do LinkedIn e X e portais remotos.
+Para cada vaga, mostre o link oficial, o trecho que inclui o Brasil e a faixa salarial aplicável.
+Separe localização incerta e vagas adjacentes. Informe quais canais ficaram bloqueados.
 ```
 
-O exemplo fictício traz um anúncio ativo e um formulário encerrado. A primeira execução imprime `baseline`. Em `work/demo.json`, a vaga fica pendente com as duas evidências. Ao repetir, aparece `repeated`. Para testar o currículo, use o [caso fictício](examples/resume.md).
+**Como funciona a decisão · exemplos fictícios**
 
-## Instalação e busca
+| Anúncio | Decisão | Motivo |
+|---|---|---|
+| Senior React Native · Remote in Brazil | Priorizar | Brasil explícito e candidaturas abertas. |
+| Senior React Native · Remote | Confirmar localização | O anúncio não informa a região de contratação. |
+| Senior Mobile · LATAM · Swift only | Vaga adjacente | O trabalho exige desenvolvimento iOS nativo. |
+| Senior React Native · Worldwide · US residents only | Descartar | A exigência de residência nos EUA prevalece. |
 
-Para agentes que leem `~/.agents/skills`, copie para lá a pasta desejada de `skills/`, preservando nome e conteúdo. Compare versões antes de substituir uma instalação existente. Reabra o agente e peça a skill pelo nome. Também é possível abrir este repositório no agente e indicar o SKILL.md desejado.
+## 2. Adapte o currículo com base em evidências
 
-1. Crie `work/`, copie [o modelo de fontes](skills/br-rn-job-hunt/examples/sources.json) para `work/sources.json` e troque a entrada manual fictícia por páginas confirmadas de Ashby, Lever ou Greenhouse. Veja o [guia de coleta](skills/br-rn-job-hunt/references/ats.md). Fontes manuais ficam sem consulta automática.
-2. Execute `python3 skills/br-rn-job-hunt/scripts/collect_ats.py --sources work/sources.json --output work/snapshot.json`. Para descobrir pistas em portais públicos, execute `python3 skills/br-rn-job-hunt/scripts/discover_public.py --output work/discovery.json`. Respeite os termos e limites de cada fonte.
-3. Confirme o anúncio e a elegibilidade na página oficial. Registre as observações no [formato de revisão](skills/br-rn-job-hunt/examples/review.json). O [histórico](skills/br-rn-job-hunt/references/monitoring.md) recebe observações revisadas. Dados brutos do coletor precisam dessa etapa intermediária.
+Experimente este caso fictício. Depois substitua os dados pelo anúncio verificado e por um trecho do currículo sem informações pessoais.
 
-Pesquisas no LinkedIn e X dependem de acesso web separado. Os scripts não fazem login nessas redes. Cobertura parcial exige ressalva. A instalação não agenda buscas, envia alertas ou faz candidaturas. Mantenha currículo, contatos, credenciais e históricos reais fora do Git. Confira o que seu agente envia ao provedor.
+```text
+Use resume-ats-beater. Compare a vaga, o CV e o trecho do LinkedIn.
+Explique em português e reescreva apenas o item do CV em inglês.
+Liste as dúvidas fora do texto final.
 
-O módulo de currículo adapta o [trabalho de ft.ia.br](https://github.com/fabricioctelles/skills/tree/main/skills/resume-ats-beater). Consulte [créditos](NOTICE), [licença](LICENSE) e [guia de contribuição](AGENTS.md).
+Vaga — Remota no Brasil. Exige React Native, Swift e quatro anos em mobile.
+CV — Example Labs, Mobile Engineer, 2022–2024. Participei da sincronização
+offline de um app de entregas em React Native.
+LinkedIn — Example Labs, Mobile Developer, 2023–2024.
+```
+
+**Sugestão para o CV**
+
+> Contributed to offline synchronization for a React Native delivery app.
+
+Há evidência de React Native. Swift e quatro anos em mobile ainda precisam de comprovação. Confirme o ano de início antes de alinhar os perfis. Veja o [roteiro de avaliação](examples/resume.md).
+
+## 3. Continue a conversa
+
+**Da lista de vagas à candidatura**
+
+```text
+Pegue a primeira vaga verificada da busca e use resume-ats-beater com o CV anexo.
+Relacione requisitos obrigatórios aos meus projetos. Priorize três mudanças
+e reescreva o resumo em inglês. Deixe afirmações sem comprovação de fora.
+Não envie a candidatura.
+```
+
+**Revise a busca de ontem**
+
+```text
+Use br-rn-job-hunt com a lista de ontem abaixo. Confira os links oficiais.
+Separe vagas novas na busca, ainda abertas, alteradas, encerradas e não verificadas.
+Uma página bloqueada não comprova encerramento. Gere uma tabela para reutilizar amanhã.
+```
+
+**Melhore a headline do LinkedIn**
+
+```text
+Use resume-ats-beater. A partir das experiências abaixo, proponha duas headlines
+em inglês para uma posição sênior mobile. Foque uma em produto e outra em releases.
+Mostre o que sustenta cada termo. Preserve os cargos históricos.
+```
+
+## O que depende de você
+
+- A busca cobre as fontes acessíveis. Bloqueios e pesquisas parciais deixam lacunas. Guarde a lista anterior para comparações se o agente não tiver memória.
+- Remova dados pessoais antes de compartilhar exemplos. As skills não publicam perfis, enviam candidaturas ou criam agendamentos. Não há garantia de nota em ATS ou entrevista.
+- Para coletar vagas em lote de Ashby, Greenhouse e Lever ou guardar um histórico local, veja o [Job Hunt Engine](https://github.com/marcusviniciusf/job-hunt-engine). É um projeto Python separado e opcional.
+
+---
+
+A skill de currículo adapta [ft.ia.br](https://github.com/fabricioctelles/skills/tree/77a2bb55dcf9e3f7ddc2a2388f27cfd963107da3/skills/resume-ats-beater) · [Créditos](NOTICE) · [Guia de contribuição](AGENTS.md)

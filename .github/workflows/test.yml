@@ -9,5 +9,18 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - run: python3 -B -m unittest discover -s skills/br-rn-job-hunt/tests
-      - run: python3 -B examples/check.py
+      - name: Verify portable skill packages
+        shell: bash
+        run: |
+          set -eu
+          test -z "$(find skills -type f ! -name '*.md' -print)"
+          for name in br-rn-job-hunt resume-ats-beater; do
+            grep -Fx "name: $name" "skills/$name/SKILL.md"
+            grep -q '^description: .' "skills/$name/SKILL.md"
+          done
+          while read -r doc; do
+            while read -r href; do
+              case "$href" in http*|"#"*) continue ;; esac
+              test -f "$(dirname "$doc")/$href" || { echo "$doc links to missing $href"; exit 1; }
+            done < <(grep -oE '\]\([^)]+\)' "$doc" | cut -c3- | tr -d ')')
+          done < <(git ls-files '*.md')

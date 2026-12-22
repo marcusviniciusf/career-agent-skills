@@ -1,14 +1,12 @@
 # Descoberta em portais e redes
 
-Para pesquisa local, rode a partir do projeto:
+Use a busca do agente em português e inglês. Combine cargo, tecnologia e região. Exemplos de buscas públicas:
 
-```sh
-python3 -B scripts/discover_public.py --output work/discovery.json
-```
+- `"React Native" "Brazil" site:jobs.ashbyhq.com`
+- `"Mobile Engineer" "LATAM" site:jobs.lever.co`
+- `"React Native" "remoto" site:job-boards.greenhouse.io`
 
-O coletor consulta feeds públicos e guarda apenas títulos e metadados das pistas, com link e nome da origem. Usa [Jobicy](https://jobicy.com/jobs-rss-feed), [Remote OK](https://remoteok.com/faq), [We Work Remotely](https://weworkremotely.com/remote-job-rss-feed) e a [API Remotive](https://remotive.com/api-documentation). Respeite os limites dos fornecedores. A Remotive recomenda no máximo quatro consultas por dia. Esta saída ajuda na busca local. Antes de qualquer republicação em site público, verifique os termos de cada fonte. Preserve o crédito e o link original.
-
-A Remotar entra no mesmo comando como fonte de descoberta. O coletor lê até três páginas de 100 itens ativos e filtra o texto localmente. Nas consultas de 17/12, o parâmetro de busca da API retornou a mesma primeira página para termos distintos. O snapshot contém páginas lidas e disponíveis, pistas e falhas. A janela é parcial. Use o link externo para validar cada vaga e a página do portal como fallback. Mantenha o canal Remotar na revisão e conte como contribuição apenas vagas elegíveis e verificadas que o histórico ainda não cobre.
+Procure também Jobicy, Remote OK, We Work Remotely, Remotive e Remotar. Registre a cobertura real e respeite as regras de acesso. Abra o link externo de cada anúncio relevante. Quando o link faltar, procure cargo e empresa na carreira oficial.
 
 | Canal | Como consultar |
 |---|---|
