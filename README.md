@@ -23,7 +23,7 @@ A skill is a set of instructions your AI agent can follow. Choose either folder 
 3. **Copy** a prompt below. Live searches require web access. The résumé example works with the supplied text alone. The instructions are in Brazilian Portuguese, and you can request output in another language.
 
 <details>
-<summary><strong>Install once or migrate from br-rn-job-hunt</strong></summary>
+<summary><strong>Install once</strong></summary>
 
 If your agent reads `~/.agents/skills/`, copy the entire folder for each skill you want into that directory. Other clients may use a different location. Preserve `references/` and compare existing files before replacing them.
 
@@ -36,8 +36,6 @@ If your agent reads `~/.agents/skills/`, copy the entire folder for each skill y
     ├── SKILL.md
     └── references/
 ```
-
-The former `br-rn-job-hunt` is now `job-hunt`. Update the name in your prompts and specify the role and country. If you run the old Python scripts, see [Job Hunt Engine](https://github.com/marcusviniciusf/job-hunt-engine) before removing your old folder.
 
 </details>
 

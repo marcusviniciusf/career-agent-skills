@@ -23,7 +23,7 @@ Uma skill reúne instruções que seu agente de IA pode seguir. Escolha uma das 
 3. **Copie** um pedido abaixo. A busca atual requer acesso à internet. O exemplo de currículo usa apenas o texto fornecido. Você pode pedir a análise em português e o currículo em inglês.
 
 <details>
-<summary><strong>Instalação permanente ou migração da br-rn-job-hunt</strong></summary>
+<summary><strong>Instalação permanente</strong></summary>
 
 Se o agente lê `~/.agents/skills/`, copie para lá a pasta completa de cada skill desejada. Outros clientes podem usar outro diretório. Preserve `references/` e compare os arquivos existentes antes de substituí-los.
 
@@ -36,8 +36,6 @@ Se o agente lê `~/.agents/skills/`, copie para lá a pasta completa de cada ski
     ├── SKILL.md
     └── references/
 ```
-
-A antiga `br-rn-job-hunt` agora se chama `job-hunt`. Atualize o nome nos pedidos e indique cargo e país. Se usa os scripts Python antigos, consulte o [Job Hunt Engine](https://github.com/marcusviniciusf/job-hunt-engine) antes de remover a pasta anterior.
 
 </details>
 
